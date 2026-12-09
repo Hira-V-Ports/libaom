@@ -36,7 +36,7 @@ static const int8_t inv_start_range[TX_SIZES_ALL] = {
   7,  // 64x16 transform
 };
 
-extern const int8_t *av1_inv_txfm_shift_ls[TX_SIZES_ALL];
+extern const int8_t *const av1_inv_txfm_shift_ls[TX_SIZES_ALL];
 
 // Values in both av1_inv_cos_bit_col and av1_inv_cos_bit_row are always 12
 // for each valid row and col combination

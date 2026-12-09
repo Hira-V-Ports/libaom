@@ -38,7 +38,12 @@
  * by the call to foo().
  */
 
-#if CONFIG_MULTITHREAD && defined(_WIN32)
+#if AOM_HIRAV
+/* Hira-V (hirav/README.hira-v.md, "Pure"): no once flag (a shared library has nothing writable). Every table libaom
+ * makes once is a constant there, and what is left to run (the static CPU dispatch) does nothing. */
+static void aom_once(void (*func)(void)) { func(); }
+
+#elif CONFIG_MULTITHREAD && defined(_WIN32)
 #undef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>

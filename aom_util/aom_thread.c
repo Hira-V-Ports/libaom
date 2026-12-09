@@ -227,6 +227,17 @@ static void end(AVxWorker *const worker) {
 
 //------------------------------------------------------------------------------
 
+#if AOM_HIRAV
+// Hira-V (hirav/README.hira-v.md, "Pure"): constant -- a shared library has nothing writable; the threads come
+// through hirav/include/pthread.h, so there is nothing to replace.
+static const AVxWorkerInterface g_worker_interface = { init,   reset,   sync,
+                                                       launch, execute, end };
+
+int aom_set_worker_interface(const AVxWorkerInterface *const winterface) {
+  (void)winterface;
+  return 0;
+}
+#else
 static AVxWorkerInterface g_worker_interface = { init,   reset,   sync,
                                                  launch, execute, end };
 
@@ -240,6 +251,7 @@ int aom_set_worker_interface(const AVxWorkerInterface *const winterface) {
   g_worker_interface = *winterface;
   return 1;
 }
+#endif
 
 const AVxWorkerInterface *aom_get_worker_interface(void) {
   return &g_worker_interface;

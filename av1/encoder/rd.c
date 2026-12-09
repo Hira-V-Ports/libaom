@@ -334,9 +334,16 @@ void av1_fill_lr_rates(ModeCosts *mode_costs, FRAME_CONTEXT *fc) {
 #endif  // !CONFIG_REALTIME_ONLY
 
 // Values are now correlated to quantizer.
+#if AOM_HIRAV
+// Hira-V (hirav/README.hira-v.md, "Pure"): the tables init_me_luts() makes, made at build time by its own code
+// (hirav/gen_tables.sh): read-only data.
+#include "hirav/tables/me_luts.inc"
+#else
 static int sad_per_bit_lut_8[QINDEX_RANGE];
 static int sad_per_bit_lut_10[QINDEX_RANGE];
 static int sad_per_bit_lut_12[QINDEX_RANGE];
+#endif
+#if !AOM_HIRAV || AOM_HIRAV_GEN
 
 static void init_me_luts_bd(int *bit16lut, int range,
                             aom_bit_depth_t bit_depth) {
@@ -356,7 +363,12 @@ static void init_me_luts(void) {
   init_me_luts_bd(sad_per_bit_lut_12, QINDEX_RANGE, AOM_BITS_12);
 }
 
+#endif
+#if AOM_HIRAV
+void av1_init_me_luts(void) {}
+#else
 void av1_init_me_luts(void) { aom_once(init_me_luts); }
+#endif
 
 static const int rd_boost_factor[16] = { 64, 32, 32, 32, 24, 16, 12, 12,
                                          8,  8,  4,  4,  2,  2,  1,  0 };

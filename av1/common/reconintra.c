@@ -62,7 +62,7 @@ static const uint8_t extend_modes[INTRA_MODES] = {
 //       . . . .
 //       . . o .
 //       . . . .
-static uint8_t has_tr_4x4[128] = {
+static const uint8_t has_tr_4x4[128] = {
   255, 255, 255, 255, 85, 85, 85, 85, 119, 119, 119, 119, 85, 85, 85, 85,
   127, 127, 127, 127, 85, 85, 85, 85, 119, 119, 119, 119, 85, 85, 85, 85,
   255, 127, 255, 127, 85, 85, 85, 85, 119, 119, 119, 119, 85, 85, 85, 85,
@@ -72,59 +72,59 @@ static uint8_t has_tr_4x4[128] = {
   255, 127, 255, 127, 85, 85, 85, 85, 119, 119, 119, 119, 85, 85, 85, 85,
   127, 127, 127, 127, 85, 85, 85, 85, 119, 119, 119, 119, 85, 85, 85, 85,
 };
-static uint8_t has_tr_4x8[64] = {
+static const uint8_t has_tr_4x8[64] = {
   255, 255, 255, 255, 119, 119, 119, 119, 127, 127, 127, 127, 119,
   119, 119, 119, 255, 127, 255, 127, 119, 119, 119, 119, 127, 127,
   127, 127, 119, 119, 119, 119, 255, 255, 255, 127, 119, 119, 119,
   119, 127, 127, 127, 127, 119, 119, 119, 119, 255, 127, 255, 127,
   119, 119, 119, 119, 127, 127, 127, 127, 119, 119, 119, 119,
 };
-static uint8_t has_tr_8x4[64] = {
+static const uint8_t has_tr_8x4[64] = {
   255, 255, 0, 0, 85, 85, 0, 0, 119, 119, 0, 0, 85, 85, 0, 0,
   127, 127, 0, 0, 85, 85, 0, 0, 119, 119, 0, 0, 85, 85, 0, 0,
   255, 127, 0, 0, 85, 85, 0, 0, 119, 119, 0, 0, 85, 85, 0, 0,
   127, 127, 0, 0, 85, 85, 0, 0, 119, 119, 0, 0, 85, 85, 0, 0,
 };
-static uint8_t has_tr_8x8[32] = {
+static const uint8_t has_tr_8x8[32] = {
   255, 255, 85, 85, 119, 119, 85, 85, 127, 127, 85, 85, 119, 119, 85, 85,
   255, 127, 85, 85, 119, 119, 85, 85, 127, 127, 85, 85, 119, 119, 85, 85,
 };
-static uint8_t has_tr_8x16[16] = {
+static const uint8_t has_tr_8x16[16] = {
   255, 255, 119, 119, 127, 127, 119, 119,
   255, 127, 119, 119, 127, 127, 119, 119,
 };
-static uint8_t has_tr_16x8[16] = {
+static const uint8_t has_tr_16x8[16] = {
   255, 0, 85, 0, 119, 0, 85, 0, 127, 0, 85, 0, 119, 0, 85, 0,
 };
-static uint8_t has_tr_16x16[8] = {
+static const uint8_t has_tr_16x16[8] = {
   255, 85, 119, 85, 127, 85, 119, 85,
 };
-static uint8_t has_tr_16x32[4] = { 255, 119, 127, 119 };
-static uint8_t has_tr_32x16[4] = { 15, 5, 7, 5 };
-static uint8_t has_tr_32x32[2] = { 95, 87 };
-static uint8_t has_tr_32x64[1] = { 127 };
-static uint8_t has_tr_64x32[1] = { 19 };
-static uint8_t has_tr_64x64[1] = { 7 };
-static uint8_t has_tr_64x128[1] = { 3 };
-static uint8_t has_tr_128x64[1] = { 1 };
-static uint8_t has_tr_128x128[1] = { 1 };
-static uint8_t has_tr_4x16[32] = {
+static const uint8_t has_tr_16x32[4] = { 255, 119, 127, 119 };
+static const uint8_t has_tr_32x16[4] = { 15, 5, 7, 5 };
+static const uint8_t has_tr_32x32[2] = { 95, 87 };
+static const uint8_t has_tr_32x64[1] = { 127 };
+static const uint8_t has_tr_64x32[1] = { 19 };
+static const uint8_t has_tr_64x64[1] = { 7 };
+static const uint8_t has_tr_64x128[1] = { 3 };
+static const uint8_t has_tr_128x64[1] = { 1 };
+static const uint8_t has_tr_128x128[1] = { 1 };
+static const uint8_t has_tr_4x16[32] = {
   255, 255, 255, 255, 127, 127, 127, 127, 255, 127, 255,
   127, 127, 127, 127, 127, 255, 255, 255, 127, 127, 127,
   127, 127, 255, 127, 255, 127, 127, 127, 127, 127,
 };
-static uint8_t has_tr_16x4[32] = {
+static const uint8_t has_tr_16x4[32] = {
   255, 0, 0, 0, 85, 0, 0, 0, 119, 0, 0, 0, 85, 0, 0, 0,
   127, 0, 0, 0, 85, 0, 0, 0, 119, 0, 0, 0, 85, 0, 0, 0,
 };
-static uint8_t has_tr_8x32[8] = {
+static const uint8_t has_tr_8x32[8] = {
   255, 255, 127, 127, 255, 127, 127, 127,
 };
-static uint8_t has_tr_32x8[8] = {
+static const uint8_t has_tr_32x8[8] = {
   15, 0, 5, 0, 7, 0, 5, 0,
 };
-static uint8_t has_tr_16x64[2] = { 255, 127 };
-static uint8_t has_tr_64x16[2] = { 3, 1 };
+static const uint8_t has_tr_16x64[2] = { 255, 127 };
+static const uint8_t has_tr_64x16[2] = { 3, 1 };
 
 static const uint8_t *const has_tr_tables[BLOCK_SIZES_ALL] = {
   // 4X4
@@ -145,15 +145,15 @@ static const uint8_t *const has_tr_tables[BLOCK_SIZES_ALL] = {
   has_tr_32x8, has_tr_16x64, has_tr_64x16
 };
 
-static uint8_t has_tr_vert_8x8[32] = {
+static const uint8_t has_tr_vert_8x8[32] = {
   255, 255, 0, 0, 119, 119, 0, 0, 127, 127, 0, 0, 119, 119, 0, 0,
   255, 127, 0, 0, 119, 119, 0, 0, 127, 127, 0, 0, 119, 119, 0, 0,
 };
-static uint8_t has_tr_vert_16x16[8] = {
+static const uint8_t has_tr_vert_16x16[8] = {
   255, 0, 119, 0, 127, 0, 119, 0,
 };
-static uint8_t has_tr_vert_32x32[2] = { 15, 7 };
-static uint8_t has_tr_vert_64x64[1] = { 3 };
+static const uint8_t has_tr_vert_32x32[2] = { 15, 7 };
+static const uint8_t has_tr_vert_64x64[1] = { 3 };
 
 // The _vert_* tables are like the ordinary tables above, but describe the
 // order we visit square blocks when doing a PARTITION_VERT_A or
@@ -251,7 +251,7 @@ static int has_top_right(BLOCK_SIZE sb_size, BLOCK_SIZE bsize, int mi_row,
 
 // Similar to the has_tr_* tables, but store if the bottom-left reference
 // pixels are available.
-static uint8_t has_bl_4x4[128] = {
+static const uint8_t has_bl_4x4[128] = {
   84, 85, 85, 85, 16, 17, 17, 17, 84, 85, 85, 85, 0,  1,  1,  1,  84, 85, 85,
   85, 16, 17, 17, 17, 84, 85, 85, 85, 0,  0,  1,  0,  84, 85, 85, 85, 16, 17,
   17, 17, 84, 85, 85, 85, 0,  1,  1,  1,  84, 85, 85, 85, 16, 17, 17, 17, 84,
@@ -260,56 +260,56 @@ static uint8_t has_bl_4x4[128] = {
   0,  84, 85, 85, 85, 16, 17, 17, 17, 84, 85, 85, 85, 0,  1,  1,  1,  84, 85,
   85, 85, 16, 17, 17, 17, 84, 85, 85, 85, 0,  0,  0,  0,
 };
-static uint8_t has_bl_4x8[64] = {
+static const uint8_t has_bl_4x8[64] = {
   16, 17, 17, 17, 0, 1, 1, 1, 16, 17, 17, 17, 0, 0, 1, 0,
   16, 17, 17, 17, 0, 1, 1, 1, 16, 17, 17, 17, 0, 0, 0, 0,
   16, 17, 17, 17, 0, 1, 1, 1, 16, 17, 17, 17, 0, 0, 1, 0,
   16, 17, 17, 17, 0, 1, 1, 1, 16, 17, 17, 17, 0, 0, 0, 0,
 };
-static uint8_t has_bl_8x4[64] = {
+static const uint8_t has_bl_8x4[64] = {
   254, 255, 84, 85, 254, 255, 16, 17, 254, 255, 84, 85, 254, 255, 0, 1,
   254, 255, 84, 85, 254, 255, 16, 17, 254, 255, 84, 85, 254, 255, 0, 0,
   254, 255, 84, 85, 254, 255, 16, 17, 254, 255, 84, 85, 254, 255, 0, 1,
   254, 255, 84, 85, 254, 255, 16, 17, 254, 255, 84, 85, 254, 255, 0, 0,
 };
-static uint8_t has_bl_8x8[32] = {
+static const uint8_t has_bl_8x8[32] = {
   84, 85, 16, 17, 84, 85, 0, 1, 84, 85, 16, 17, 84, 85, 0, 0,
   84, 85, 16, 17, 84, 85, 0, 1, 84, 85, 16, 17, 84, 85, 0, 0,
 };
-static uint8_t has_bl_8x16[16] = {
+static const uint8_t has_bl_8x16[16] = {
   16, 17, 0, 1, 16, 17, 0, 0, 16, 17, 0, 1, 16, 17, 0, 0,
 };
-static uint8_t has_bl_16x8[16] = {
+static const uint8_t has_bl_16x8[16] = {
   254, 84, 254, 16, 254, 84, 254, 0, 254, 84, 254, 16, 254, 84, 254, 0,
 };
-static uint8_t has_bl_16x16[8] = {
+static const uint8_t has_bl_16x16[8] = {
   84, 16, 84, 0, 84, 16, 84, 0,
 };
-static uint8_t has_bl_16x32[4] = { 16, 0, 16, 0 };
-static uint8_t has_bl_32x16[4] = { 78, 14, 78, 14 };
-static uint8_t has_bl_32x32[2] = { 4, 4 };
-static uint8_t has_bl_32x64[1] = { 0 };
-static uint8_t has_bl_64x32[1] = { 34 };
-static uint8_t has_bl_64x64[1] = { 0 };
-static uint8_t has_bl_64x128[1] = { 0 };
-static uint8_t has_bl_128x64[1] = { 0 };
-static uint8_t has_bl_128x128[1] = { 0 };
-static uint8_t has_bl_4x16[32] = {
+static const uint8_t has_bl_16x32[4] = { 16, 0, 16, 0 };
+static const uint8_t has_bl_32x16[4] = { 78, 14, 78, 14 };
+static const uint8_t has_bl_32x32[2] = { 4, 4 };
+static const uint8_t has_bl_32x64[1] = { 0 };
+static const uint8_t has_bl_64x32[1] = { 34 };
+static const uint8_t has_bl_64x64[1] = { 0 };
+static const uint8_t has_bl_64x128[1] = { 0 };
+static const uint8_t has_bl_128x64[1] = { 0 };
+static const uint8_t has_bl_128x128[1] = { 0 };
+static const uint8_t has_bl_4x16[32] = {
   0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0,
   0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0,
 };
-static uint8_t has_bl_16x4[32] = {
+static const uint8_t has_bl_16x4[32] = {
   254, 254, 254, 84, 254, 254, 254, 16, 254, 254, 254, 84, 254, 254, 254, 0,
   254, 254, 254, 84, 254, 254, 254, 16, 254, 254, 254, 84, 254, 254, 254, 0,
 };
-static uint8_t has_bl_8x32[8] = {
+static const uint8_t has_bl_8x32[8] = {
   0, 1, 0, 0, 0, 1, 0, 0,
 };
-static uint8_t has_bl_32x8[8] = {
+static const uint8_t has_bl_32x8[8] = {
   238, 78, 238, 14, 238, 78, 238, 14,
 };
-static uint8_t has_bl_16x64[2] = { 0, 0 };
-static uint8_t has_bl_64x16[2] = { 42, 42 };
+static const uint8_t has_bl_16x64[2] = { 0, 0 };
+static const uint8_t has_bl_64x16[2] = { 42, 42 };
 
 static const uint8_t *const has_bl_tables[BLOCK_SIZES_ALL] = {
   // 4X4
@@ -330,15 +330,15 @@ static const uint8_t *const has_bl_tables[BLOCK_SIZES_ALL] = {
   has_bl_32x8, has_bl_16x64, has_bl_64x16
 };
 
-static uint8_t has_bl_vert_8x8[32] = {
+static const uint8_t has_bl_vert_8x8[32] = {
   254, 255, 16, 17, 254, 255, 0, 1, 254, 255, 16, 17, 254, 255, 0, 0,
   254, 255, 16, 17, 254, 255, 0, 1, 254, 255, 16, 17, 254, 255, 0, 0,
 };
-static uint8_t has_bl_vert_16x16[8] = {
+static const uint8_t has_bl_vert_16x16[8] = {
   254, 16, 254, 0, 254, 16, 254, 0,
 };
-static uint8_t has_bl_vert_32x32[2] = { 14, 14 };
-static uint8_t has_bl_vert_64x64[1] = { 2 };
+static const uint8_t has_bl_vert_32x32[2] = { 14, 14 };
+static const uint8_t has_bl_vert_64x64[1] = { 2 };
 
 // The _vert_* tables are like the ordinary tables above, but describe the
 // order we visit square blocks when doing a PARTITION_VERT_A or
@@ -450,8 +450,46 @@ static int has_bottom_left(BLOCK_SIZE sb_size, BLOCK_SIZE bsize, int mi_row,
 typedef void (*intra_pred_fn)(uint8_t *dst, ptrdiff_t stride,
                               const uint8_t *above, const uint8_t *left);
 
+#if AOM_HIRAV && !CONFIG_AV1_HIGHBITDEPTH && !CONFIG_REALTIME_ONLY
+// Hira-V (hirav/README.hira-v.md, "Pure"): the tables init_intra_predictors_internal() fills, made at compile time --
+// a shared library has nothing writable.
+#define HIRAV_PRED_ALL(type)                                                  \
+  {                                                                           \
+    [TX_4X4] = aom_##type##_predictor_4x4, [TX_8X8] = aom_##type##_predictor_8x8, \
+    [TX_16X16] = aom_##type##_predictor_16x16,                                \
+    [TX_32X32] = aom_##type##_predictor_32x32,                                \
+    [TX_64X64] = aom_##type##_predictor_64x64,                                \
+    [TX_4X8] = aom_##type##_predictor_4x8, [TX_8X4] = aom_##type##_predictor_8x4, \
+    [TX_8X16] = aom_##type##_predictor_8x16,                                  \
+    [TX_16X8] = aom_##type##_predictor_16x8,                                  \
+    [TX_16X32] = aom_##type##_predictor_16x32,                                \
+    [TX_32X16] = aom_##type##_predictor_32x16,                                \
+    [TX_32X64] = aom_##type##_predictor_32x64,                                \
+    [TX_64X32] = aom_##type##_predictor_64x32,                                \
+    [TX_4X16] = aom_##type##_predictor_4x16,                                  \
+    [TX_16X4] = aom_##type##_predictor_16x4,                                  \
+    [TX_8X32] = aom_##type##_predictor_8x32,                                  \
+    [TX_32X8] = aom_##type##_predictor_32x8,                                  \
+    [TX_16X64] = aom_##type##_predictor_16x64,                                \
+    [TX_64X16] = aom_##type##_predictor_64x16,                                \
+  }
+static const intra_pred_fn pred[INTRA_MODES][TX_SIZES_ALL] = {
+  [V_PRED] = HIRAV_PRED_ALL(v),
+  [H_PRED] = HIRAV_PRED_ALL(h),
+  [PAETH_PRED] = HIRAV_PRED_ALL(paeth),
+  [SMOOTH_PRED] = HIRAV_PRED_ALL(smooth),
+  [SMOOTH_V_PRED] = HIRAV_PRED_ALL(smooth_v),
+  [SMOOTH_H_PRED] = HIRAV_PRED_ALL(smooth_h),
+};
+static const intra_pred_fn dc_pred[2][2][TX_SIZES_ALL] = {
+  { HIRAV_PRED_ALL(dc_128), HIRAV_PRED_ALL(dc_top) },
+  { HIRAV_PRED_ALL(dc_left), HIRAV_PRED_ALL(dc) },
+};
+#define HIRAV_PRED_CONST 1
+#else
 static intra_pred_fn pred[INTRA_MODES][TX_SIZES_ALL];
 static intra_pred_fn dc_pred[2][2][TX_SIZES_ALL];
+#endif
 
 #if CONFIG_AV1_HIGHBITDEPTH
 typedef void (*intra_high_pred_fn)(uint16_t *dst, ptrdiff_t stride,
@@ -463,6 +501,7 @@ static intra_high_pred_fn dc_pred_high[2][2][TX_SIZES_ALL];
 
 static void init_intra_predictors_internal(void) {
   assert(NELEMENTS(mode_to_angle_map) == INTRA_MODES);
+#if !HIRAV_PRED_CONST
 
 #if CONFIG_REALTIME_ONLY && !CONFIG_AV1_DECODER
 #define INIT_RECTANGULAR(p, type)             \
@@ -525,6 +564,7 @@ static void init_intra_predictors_internal(void) {
   INIT_ALL_SIZES(dc_pred_high[1][0], highbd_dc_left)
   INIT_ALL_SIZES(dc_pred_high[1][1], highbd_dc)
 #endif
+#endif  // !HIRAV_PRED_CONST
 #undef intra_pred_allsizes
 }
 

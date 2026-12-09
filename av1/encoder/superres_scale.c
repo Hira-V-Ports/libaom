@@ -73,9 +73,28 @@ static void analyze_hor_freq(const AV1_COMP *cpi, double *energy) {
   }
 }
 
+#if AOM_HIRAV
+void *aom_hirav_process_state(const void *key, size_t bytes, void (*init)(void *));
+static const char superres_seed_key;
+static void superres_seed_init(void *p) {
+  unsigned int *s = (unsigned int *)p;
+  s[0] = 56789;
+  s[1] = 34567;
+}
+static unsigned int *superres_seed(int i) {
+  return (unsigned int *)aom_hirav_process_state(&superres_seed_key, 2 * sizeof(unsigned int), superres_seed_init) + i;
+}
+#endif
+
 static uint8_t calculate_next_resize_scale(const AV1_COMP *cpi) {
   // Choose an arbitrary random number
+#if AOM_HIRAV
+  // (Hira-V: the process's, hirav/README.hira-v.md "Pure")
+  unsigned int *const seedp = superres_seed(0);
+#define seed (*seedp)
+#else
   static unsigned int seed = 56789;
+#endif
   const ResizeCfg *resize_cfg = &cpi->oxcf.resize_cfg;
   if (is_stat_generation_stage(cpi)) return SCALE_NUMERATOR;
   uint8_t new_denom = SCALE_NUMERATOR;
@@ -94,6 +113,9 @@ static uint8_t calculate_next_resize_scale(const AV1_COMP *cpi) {
   }
   return new_denom;
 }
+#if AOM_HIRAV
+#undef seed
+#endif
 
 int av1_superres_in_recode_allowed(const AV1_COMP *const cpi) {
   const AV1EncoderConfig *const oxcf = &cpi->oxcf;
@@ -183,7 +205,13 @@ static uint8_t get_superres_denom_for_qindex(const AV1_COMP *cpi, int qindex,
 
 static uint8_t calculate_next_superres_scale(AV1_COMP *cpi) {
   // Choose an arbitrary random number
+#if AOM_HIRAV
+  // (Hira-V: the process's, hirav/README.hira-v.md "Pure")
+  unsigned int *const seedp = superres_seed(1);
+#define seed (*seedp)
+#else
   static unsigned int seed = 34567;
+#endif
   const AV1EncoderConfig *oxcf = &cpi->oxcf;
   const SuperResCfg *const superres_cfg = &oxcf->superres_cfg;
   const FrameDimensionCfg *const frm_dim_cfg = &oxcf->frm_dim_cfg;
@@ -268,6 +296,9 @@ static uint8_t calculate_next_superres_scale(AV1_COMP *cpi) {
   }
   return new_denom;
 }
+#if AOM_HIRAV
+#undef seed
+#endif
 
 static int dimension_is_ok(int orig_dim, int resized_dim, int denom) {
   return (resized_dim * SCALE_NUMERATOR >= orig_dim * denom / 2);

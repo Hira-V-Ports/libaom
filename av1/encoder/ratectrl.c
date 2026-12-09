@@ -86,6 +86,11 @@
   } while (0)
 
 // Tables relating active max Q to active min Q
+#if AOM_HIRAV
+// Hira-V (hirav/README.hira-v.md, "Pure"): the tables rc_init_minq_luts() makes, made at build time by its own code
+// (hirav/gen_tables.sh): read-only data.
+#include "hirav/tables/minq_luts.inc"
+#else
 static int kf_low_motion_minq_8[MODE_NUM][RES_NUM][QINDEX_RANGE];
 static int kf_high_motion_minq_8[MODE_NUM][RES_NUM][QINDEX_RANGE];
 static int arfgf_low_motion_minq_8[MODE_NUM][RES_NUM][QINDEX_RANGE];
@@ -105,6 +110,7 @@ static int arfgf_low_motion_minq_12[MODE_NUM][RES_NUM][QINDEX_RANGE];
 static int arfgf_high_motion_minq_12[MODE_NUM][RES_NUM][QINDEX_RANGE];
 static int inter_minq_12[MODE_NUM][RES_NUM][QINDEX_RANGE];
 static int rtc_minq_12[QINDEX_RANGE];
+#endif
 
 static int gf_high_1 = 2875;
 static int gf_low_1 = 562;
@@ -152,6 +158,7 @@ static double x1[MODE_NUM][RES_NUM][5] = {
   },
 };
 
+#if !AOM_HIRAV || AOM_HIRAV_GEN
 static void init_minq_luts(int kf_low_m[MODE_NUM][RES_NUM][QINDEX_RANGE],
                            int kf_high_m[MODE_NUM][RES_NUM][QINDEX_RANGE],
                            int arfgf_low[MODE_NUM][RES_NUM][QINDEX_RANGE],
@@ -191,7 +198,12 @@ static void rc_init_minq_luts(void) {
                  inter_minq_12, rtc_minq_12, AOM_BITS_12);
 }
 
+#endif
+#if AOM_HIRAV
+void av1_rc_init_minq_luts(void) {}
+#else
 void av1_rc_init_minq_luts(void) { aom_once(rc_init_minq_luts); }
+#endif
 
 // These functions use formulaic calculations to make playing with the
 // quantizer tables easier. If necessary they can be replaced by lookup
