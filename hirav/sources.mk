@@ -159,7 +159,4 @@ AOM_RVV_SRCS := \
   av1/common/riscv/cdef_block_rvv.c \
   av1/common/riscv/compound_convolve_rvv.c \
   av1/common/riscv/convolve_rvv.c \
-  av1/common/riscv/highbd_compound_convolve_rvv.c \
-  av1/common/riscv/highbd_convolve_rvv.c \
-  av1/common/riscv/highbd_wiener_convolve_rvv.c \
   av1/common/riscv/wiener_convolve_rvv.c

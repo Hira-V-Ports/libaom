@@ -15,7 +15,11 @@
 #include "aom/aom_integer.h"
 #include "config/aom_config.h"
 
-#if defined(__GNUC__) || defined(__SUNPRO_C)
+#if AOM_HIRAV
+// Hira-V (hirav/README.hira-v.md): a library's sections are placed in 64-byte blocks, so no more than that is asked
+// (the C and the RVV code need their elements' alignment alone; the 256 of the filter tables is x86's).
+#define DECLARE_ALIGNED(n, typ, val) typ val __attribute__((aligned((n) > 64 ? 64 : (n))))
+#elif defined(__GNUC__) || defined(__SUNPRO_C)
 #define DECLARE_ALIGNED(n, typ, val) typ val __attribute__((aligned(n)))
 #elif defined(_MSC_VER)
 #define DECLARE_ALIGNED(n, typ, val) __declspec(align(n)) typ val

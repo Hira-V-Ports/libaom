@@ -38,7 +38,7 @@ r = sorted({x['file'] for x in json.load(open(sys.argv[2]))})
 top = sys.argv[3].rstrip('/') + '/'
 rel = lambda fs: [f[len(top):] for f in fs if f.startswith(top) and f.endswith('.c')]   # (not av1/ratectrl_rtc.cc: aom_av1_rc's)
 common = sorted(set(rel(g)) & set(rel(r)))
-rvv = sorted(set(rel(r)) - set(rel(g)))
+rvv = sorted(f for f in set(rel(r)) - set(rel(g)) if '/highbd_' not in f)   # (8 bits: CMake lists them anyway)
 print('# hirav/sources.mk -- written by hirav/gen_config.sh from libaom\'s CMake (compile_commands.json). Do not edit.')
 print('# AOM_SRCS: the encoder library\'s C sources, every build; AOM_RVV_SRCS: the RVV builds\' too (RVV intrinsics, and')
 print('# the RISC-V CPU detection). hirav/config-<generic|rvv>/config/aom_config.c besides.')
