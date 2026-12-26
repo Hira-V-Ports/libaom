@@ -11,7 +11,8 @@
 set -e
 top=$(pwd)
 RV64_GCC=${RV64_GCC:-$HOME/opt/riscv64-elf-gcc15}
-tmp=$(mktemp -d)
+tmp=$top/hirav/.cfgtmp   # inside the tree: CMake records its command with the source path relative to the build folder,
+rm -rf "$tmp"; mkdir -p "$tmp"   # so aom_codec_build_config() names no folder outside the repository
 common="-DCONFIG_AV1_DECODER=0 -DCONFIG_MULTITHREAD=1 -DCONFIG_RUNTIME_CPU_DETECT=0 -DCONFIG_AV1_HIGHBITDEPTH=0
   -DCONFIG_LIBYUV=0 -DCONFIG_WEBM_IO=0 -DENABLE_DOCS=0 -DENABLE_EXAMPLES=0 -DENABLE_TESTS=0 -DENABLE_TOOLS=0 -DENABLE_APPS=0
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_BUILD_TYPE=Release"
@@ -36,7 +37,7 @@ import json, sys
 g = sorted({x['file'] for x in json.load(open(sys.argv[1]))})
 r = sorted({x['file'] for x in json.load(open(sys.argv[2]))})
 top = sys.argv[3].rstrip('/') + '/'
-rel = lambda fs: [f[len(top):] for f in fs if f.startswith(top) and f.endswith('.c')]   # (not av1/ratectrl_rtc.cc: aom_av1_rc's)
+rel = lambda fs: [f[len(top):] for f in fs if f.startswith(top) and f.endswith('.c') and not f.startswith(top + 'hirav/.cfgtmp/')]   # (not av1/ratectrl_rtc.cc: aom_av1_rc's)
 common = sorted(set(rel(g)) & set(rel(r)))
 rvv = sorted(f for f in set(rel(r)) - set(rel(g)) if '/highbd_' not in f)   # (8 bits: CMake lists them anyway)
 print('# hirav/sources.mk -- written by hirav/gen_config.sh from libaom\'s CMake (compile_commands.json). Do not edit.')
